@@ -5,10 +5,16 @@ function getRandomInt(max) {
 
 //function getComputerChoice to return random move as string
 function getComputerChoice() {
-    options = ["Rock", "Paper", "Scissors"]
-    return options[getRandomInt(3)]
+    options = ["Rock", "Paper", "Scissors"];
+    return options[getRandomInt(3)];
+}
+
+//function getHumanChoice to prompt user and return input
+function getHumanChoice() {
+    return prompt("Enter your move:\nRock, Paper, Scissors... ");
 }
 
 for (let i = 0; i < 10; i++) {
-    console.log(getComputerChoice());
+    console.log(getHumanChoice());
+    console.log("Computer played " + getComputerChoice());
 }
