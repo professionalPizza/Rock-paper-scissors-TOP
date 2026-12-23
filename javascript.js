@@ -1,14 +1,16 @@
+let humanScore = 0;
+let computerScore = 0;
+
 const buttons = document.querySelectorAll("button");
 const resultText = document.querySelector("#results");
+const para = document.querySelector("p");
+const buttonDiv = document.querySelector("div");
 
 buttons.forEach((button) => {
     button.addEventListener("click", () => {
-        playRound(getHumanChoice(), getComputerChoice());
+        playRound(button.textContent, getComputerChoice());
     });
 });
-
-let humanScore = 0;
-let computerScore = 0;
 
 //function getRandomInt to return a random int from 0-max (not including max)
 function getRandomInt(max) {
@@ -19,11 +21,6 @@ function getRandomInt(max) {
 function getComputerChoice() {
     options = ["Rock", "Paper", "Scissors"];
     return options[getRandomInt(3)];
-}
-
-//function getHumanChoice to prompt user and return input
-function getHumanChoice() {
-    return "Rock";
 }
 
 function playRound(humanChoice, computerChoice) {
@@ -39,6 +36,16 @@ function playRound(humanChoice, computerChoice) {
         resultText.textContent = "You lose! HAHAHAHHAHAHAHAHAAHHHHAAA " + computerChoice + " beats " + humanChoice;
     }
     const score = document.createElement("p");
-    score.textContent = "Score: you [" + humanScore + "] - [" + computerScore + "] computer";
+    if (humanScore >= 5) {
+        score.textContent = "😱YOU WIN!!!!!!!😱";
+        buttonDiv.remove();
+        para.remove();
+    } else if (computerScore >= 5) {
+        score.textContent = "💀💀💀YOU LOSE!!!💀💀💀";
+        buttonDiv.remove();
+        para.remove();
+    } else {
+        score.textContent = "Score: you [" + humanScore + "] - [" + computerScore + "] computer";
+    }
     resultText.appendChild(score);
 }
