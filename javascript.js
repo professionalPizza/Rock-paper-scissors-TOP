@@ -1,3 +1,15 @@
+const buttons = document.querySelectorAll("button");
+const resultText = document.querySelector("#results");
+
+buttons.forEach((button) => {
+    button.addEventListener("click", () => {
+        playRound(getHumanChoice(), getComputerChoice());
+    });
+});
+
+let humanScore = 0;
+let computerScore = 0;
+
 //function getRandomInt to return a random int from 0-max (not including max)
 function getRandomInt(max) {
     return Math.floor(Math.random() * max);
@@ -11,32 +23,22 @@ function getComputerChoice() {
 
 //function getHumanChoice to prompt user and return input
 function getHumanChoice() {
-    return prompt("Enter your move:\nRock, Paper, Scissors... ");
+    return "Rock";
 }
 
-//function playGame to play five rounds of Rock Paper Scissors
-function playGame() {
-    let humanScore = 0;
-    let computerScore = 0;
-    //function playRound to collect computer and human moves, play game of RPS
-    function playRound(humanChoice, computerChoice) {
-        humanChoice = humanChoice.toLowerCase();
-        computerChoice = computerChoice.toLowerCase();
-        if (humanChoice == computerChoice) {
-            console.log("draw...");
-        } else if ((humanChoice == "rock" && computerChoice == "scissors") || (humanChoice == "scissors" && computerChoice == "paper") || (humanChoice == "paper" && computerChoice == "rock")) {
-            humanScore += 1;
-            console.log("You win! " + humanChoice + " beats " + computerChoice);
-        } else {
-            computerScore += 1;
-            console.log("You lose! HAHAHAHAHA " + computerChoice + " beats " + humanChoice);
-        }
+function playRound(humanChoice, computerChoice) {
+    humanChoice = humanChoice.toLowerCase();
+    computerChoice = computerChoice.toLowerCase();
+    if (humanChoice == computerChoice) {
+        resultText.textContent = "draw /:";
+    } else if ((humanChoice == "rock" && computerChoice == "scissors") || (humanChoice == "scissors" && computerChoice == "paper") || (humanChoice == "paper" && computerChoice == "rock")) {
+        humanScore += 1;
+        resultText.textContent = "You win! " + humanChoice + " beats " + computerChoice;
+    } else {
+        computerScore += 1;
+        resultText.textContent = "You lose! HAHAHAHHAHAHAHAHAAHHHHAAA " + computerChoice + " beats " + humanChoice;
     }
-    for (let i = 0; i < 5; i++) {
-        let humanSelection = getHumanChoice();
-        let computerSelection = getComputerChoice();
-        playRound(humanSelection, computerSelection);
-        console.log("Score: You [" + humanScore + "] - [" + computerScore + "] Computer");
-    }
+    const score = document.createElement("p");
+    score.textContent = "Score: you [" + humanScore + "] - [" + computerScore + "] computer";
+    resultText.appendChild(score);
 }
-playGame();
